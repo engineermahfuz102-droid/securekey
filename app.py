@@ -4,6 +4,7 @@ import re
 import time
 import pandas as pd
 from io import StringIO
+from pathlib import Path
 
 st.set_page_config(page_title="SecureKeyPro", page_icon="🔐")
 
@@ -51,7 +52,8 @@ st.markdown("""
 @st.cache_data
 def load_blacklist():
     try:
-        with open("common.txt", "r", encoding="utf-8", errors="ignore") as f:
+        blacklist_path = Path(__file__).with_name("common.txt")
+        with open(blacklist_path, "r", encoding="utf-8", errors="ignore") as f:
             return set(line.strip().lower() for line in f)
     except:
         return set()
